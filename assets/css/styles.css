@@ -514,3 +514,49 @@ body:has(.quote-form) .float { display: none; }
   .stats.stats--case div { border-left: 0; }
   .stats.stats--case div + div { border-top: 1px solid var(--line); }
 }
+
+/* Catálogo de empaque y EPP */
+.pfam-nav {
+  display: flex; flex-wrap: wrap; gap: .45rem;
+  margin: 0 0 1.15rem;
+}
+.pfam-nav a {
+  display: inline-flex; align-items: center; min-height: 2.5rem;
+  padding: .3rem .85rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--ink); text-decoration: none;
+  font-size: .92rem; font-weight: 700;
+}
+.pfam-nav a:hover { border-color: #9dcfdf; color: var(--action); }
+.pfams { display: grid; gap: .85rem; }
+.pfam {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: .85rem 1.15rem; align-items: start;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: .8rem;
+  scroll-margin-top: calc(var(--hdr) + .75rem);
+}
+.pfam__photos {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem;
+}
+.pfam__photos img {
+  width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+  border-radius: 10px; background: #fff; border: 1px solid var(--line);
+}
+.pfam .eyebrow { margin: .15rem 0 .15rem; }
+.pfam h3 { margin: 0 0 .55rem; font-size: 1.28rem; }
+.pfam ul { list-style: none; margin: 0; padding: 0; }
+.pfam li {
+  display: grid; gap: .04rem;
+  padding: .42rem 0; border-top: 1px solid var(--line);
+}
+.pfam li:first-child { border-top: 0; padding-top: 0; }
+.pfam li b {
+  color: var(--ink); font-weight: 700; font-size: .98rem; line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.pfam li span { color: var(--muted); font-size: .9rem; line-height: 1.35; }
+@media (max-width: 800px) {
+  .pfam { grid-template-columns: minmax(0, 1fr); }
+}
