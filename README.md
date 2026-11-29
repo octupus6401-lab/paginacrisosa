@@ -17,8 +17,11 @@ la barra azul del membretado.
 
 Comercio exterior (`/comercio-exterior/`) queda como apoyo. Cifras públicas:
 fundada en 1994, 30+ años, CAGR 20% en dólares 1996–2025, cerca de 45,000 m²
-en 8 inmuebles (Tijuana, Valle Redondo, Rosarito, Lerma, Piedras
-Negras). IVA/IEPS AAA desde 2015, C-TPAT, IMMEX, OEA en proceso.
+en 8 inmuebles: 6 con operación IMMEX (dos en Ciudad Industrial, Tijuana;
+uno en Valle Redondo, sobre el Blvd. 2000; uno en Rosarito; uno en Lerma;
+uno en Piedras Negras) y 2 en Ciudad Industrial dedicados a otras
+operaciones, con el cliente en el inmueble completo. Cinco están en
+Tijuana. IVA/IEPS AAA desde 2015, C-TPAT, IMMEX, OEA en proceso.
 
 Contacto: Emilio Vives, ventas@crisosa.com, +52 (664) 607-2000,
 US +1 (619) 710-7190. WhatsApp es otra línea: +52 664 693 3534
@@ -26,13 +29,13 @@ US +1 (619) 710-7190. WhatsApp es otra línea: +52 664 693 3534
 
 ## Formulario
 
-No hay backend ni credenciales. El formulario abre el correo del visitante
-dirigido a ventas@crisosa.com con empresa, contacto, servicio, m²/tarimas/volumen
-y mensaje. Teléfono, WhatsApp y correo quedan al lado.
-
-Para recibir solicitudes sin cliente de correo, apunta `form.quote-form` a un
-servicio de formularios y conserva los nombres de campo: `company`, `name`,
-`email`, `phone`, `service`, `volume`, `message`.
+No hay backend ni credenciales en el repositorio. El formulario envía la
+solicitud a ventas@crisosa.com con FormSubmit (`POST` a
+`https://formsubmit.co/ajax/ventas@crisosa.com`). Los campos siguen siendo
+`company`, `name`, `email`, `phone`, `service`, `volume` y `message`.
+La primera vez, FormSubmit manda un correo de activación a
+ventas@crisosa.com; hay que abrirlo antes de que lleguen las solicitudes.
+Teléfono, WhatsApp y correo quedan al lado.
 
 ## Casos prácticos
 
