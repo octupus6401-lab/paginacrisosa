@@ -326,6 +326,7 @@ body:has(.quote-form) .float { display: none; }
 
 /* Form */
 .quote-form {
+  position: relative;
   display: grid; gap: .75rem; background: #fff;
   border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem;
   box-shadow: var(--shadow);
@@ -341,8 +342,17 @@ body:has(.quote-form) .float { display: none; }
 .quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus {
   outline: 3px solid rgba(0, 139, 187, .35); border-color: var(--action);
 }
+.quote-form .form__row:has(:required) > label::after { content: " *"; color: var(--action); }
 .quote-form .btn { width: 100%; }
+.quote-form .btn:disabled { opacity: .55; cursor: wait; }
+.form__honey {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  pointer-events: none;
+}
 .form__note, .form__status { font-size: .82rem; color: var(--muted); line-height: 1.45; }
+.form__status--ok { color: var(--wa); }
+.form__status--err { color: #7a2e28; }
 .form__direct { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .88rem; font-weight: 700; }
 .form__direct a { text-decoration: none; }
 
@@ -451,6 +461,10 @@ body:has(.quote-form) .float { display: none; }
 @media (max-width: 384px) {
   /* Cotizar sigue en el menú. En 320–375 px no cabe junto al idioma y a Menú. */
   .hdr__tools .btn { display: none; }
+}
+@media (max-width: 360px) {
+  /* «Acondicionamiento» no cabe en dos columnas a 320 px. */
+  .steps { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

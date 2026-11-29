@@ -7,11 +7,12 @@ live in tools/parts/<slug>.html.
 
     python3 tools/build.py
 
-The quote form is static: it opens the visitor's mail client addressed to
-ventas@crisosa.com. There is no form backend and no API key in this repo.
-To receive submissions without a mail client, point <form class="quote-form">
-at a form service and keep the same field names (company, name, email,
-phone, service, volume, message).
+The quote form posts with fetch to FormSubmit
+(https://formsubmit.co/ajax/ventas@crisosa.com). There is no form backend
+and no API key in this repo. The first submission makes FormSubmit email
+ventas@crisosa.com an activation link; messages are delivered only after
+that link is opened. Field names stay company, name, email, phone,
+service, volume and message.
 
 WhatsApp is a separate mobile line from the company phone. Change WA below
 if that handset changes.
@@ -85,13 +86,13 @@ META = {
  "home": (
   "Almacenaje 3PL en Tijuana | CRISOSA Logistic Solutions",
   "3PL warehousing in Tijuana | CRISOSA Logistic Solutions",
-  "Almacén 3PL y recinto fiscalizado en Tijuana y la frontera. Cerca de 45,000 m² en 8 inmuebles. IVA/IEPS AAA, C-TPAT e IMMEX. Solicita espacio o cotización.",
-  "3PL and bonded warehousing in Tijuana and the border region. About 45,000 m² across 8 facilities. IVA/IEPS AAA, C-TPAT and IMMEX. Request space or a quote."),
+  "Almacén 3PL en Tijuana y la frontera, bajo el IMMEX de CRISOSA: importación temporal sin pago de impuestos hasta por 18 meses. Cerca de 45,000 m² en 8 inmuebles, 6 con operación IMMEX y 2 dedicados a otras operaciones. IVA/IEPS AAA, C-TPAT e IMMEX. Solicita espacio o cotización.",
+  "3PL warehousing in Tijuana and the border region, under CRISOSA's IMMEX program: temporary import without paying taxes for up to 18 months. About 45,000 m² across 8 facilities, 6 running IMMEX operations and 2 dedicated to other operations. IVA/IEPS AAA, C-TPAT and IMMEX. Request space or a quote."),
  "almacenaje": (
-  "Almacenaje 3PL y recinto fiscalizado en Tijuana | CRISOSA",
-  "3PL warehousing and bonded storage in Tijuana | CRISOSA",
-  "Pide m² o tarimas en Tijuana. Recepción, inventario y surtido en cerca de 45,000 m². Operador AAA, C-TPAT e IMMEX. Cotiza espacio de almacén 3PL.",
-  "Request square meters or pallets in Tijuana. Receiving, inventory and picking across about 45,000 m². AAA, C-TPAT and IMMEX operator. Quote 3PL space."),
+  "Almacenaje 3PL bajo IMMEX en Tijuana | CRISOSA",
+  "3PL warehousing under IMMEX in Tijuana | CRISOSA",
+  "Pide m² o tarimas en Tijuana. Recepción, inventario y surtido en cerca de 45,000 m², en 8 inmuebles: 6 con operación IMMEX y 2 de otras operaciones. Importación temporal sin pago de impuestos hasta por 18 meses bajo IMMEX. Operador AAA, C-TPAT e IMMEX.",
+  "Request square meters or pallets in Tijuana. Receiving, inventory and picking across about 45,000 m², in 8 facilities: 6 running IMMEX operations and 2 for other operations. Temporary import without paying taxes for up to 18 months under IMMEX. AAA, C-TPAT and IMMEX operator."),
  "empaque": (
   "Material de empaque, EPP y cuarto limpio en Tijuana | CRISOSA",
   "Packaging materials, PPE and cleanroom products in Tijuana | CRISOSA",
@@ -100,8 +101,8 @@ META = {
  "shelter": (
   "Shelter en México, arranque en menos de 90 días | CRISOSA",
   "Mexico shelter, greenfield start in under 90 days | CRISOSA",
-  "Manufactura en México sin constituir tu propia empresa. Arranque greenfield en menos de 90 días, con IMMEX, aduana, almacén y personal.",
-  "Manufacture in Mexico without incorporating your own company. Greenfield start in under 90 days, with IMMEX, customs, warehousing and staffing."),
+  "Manufactura en México sin constituir tu propia empresa. Arranque greenfield en menos de 90 días, con IMMEX, pedimentos con agencias aduanales, almacén y personal.",
+  "Manufacture in Mexico without incorporating your own company. Greenfield start in under 90 days, with IMMEX, pedimentos handled with customs brokers, warehousing and staffing."),
  "soluciones": (
   "Casos prácticos y soluciones | CRISOSA Logistic Solutions",
   "Practical cases and solutions | CRISOSA Logistic Solutions",
@@ -125,13 +126,13 @@ META = {
  "comercio": (
   "Comercio exterior en Tijuana: IMMEX y C-TPAT | CRISOSA",
   "Foreign trade in Tijuana: IMMEX and C-TPAT | CRISOSA",
-  "Importación y exportación en la frontera, con IMMEX, C-TPAT y envíos Section 321. Apoyo al almacenaje y al shelter de CRISOSA.",
-  "Import and export on the border, with IMMEX, C-TPAT and Section 321 shipments. Support for CRISOSA warehousing and shelter."),
+  "Importación y exportación en la frontera, bajo los IMMEX de CRISOSA, con pedimentos de importación, exportación y virtuales y cambios de régimen, de la mano con agencias aduanales. C-TPAT y Section 321.",
+  "Import and export on the border, under CRISOSA's IMMEX programs, with import, export and virtual pedimentos and regime changes, hand in hand with customs brokers. C-TPAT and Section 321."),
  "certificaciones": (
   "Certificaciones AAA, C-TPAT e IMMEX | CRISOSA",
   "AAA, C-TPAT and IMMEX certifications | CRISOSA",
-  "IVA/IEPS nivel AAA desde 2015, C-TPAT, IMMEX y OEA en proceso. Qué cambia cada acreditación en una operación de frontera.",
-  "IVA/IEPS AAA since 2015, C-TPAT, IMMEX and OEA in progress. What each accreditation changes in a border operation."),
+  "Certificación en materia de IVA e IEPS, rubro AAA, otorgada por el SAT: crédito fiscal del 100% del IVA y del IEPS en la importación temporal bajo IMMEX. También C-TPAT, IMMEX y OEA en proceso.",
+  "VAT and IEPS Certification, AAA tier, granted by Mexico's tax authority (SAT): a tax credit equal to 100% of the VAT and IEPS on temporary imports under IMMEX. Also C-TPAT, IMMEX and OEA in progress."),
  "clientes": (
   "Clientes y sectores | CRISOSA Logistic Solutions",
   "Clients and sectors | CRISOSA Logistic Solutions",
@@ -140,8 +141,8 @@ META = {
  "instalaciones": (
   "Instalaciones: 45,000 m² en 8 inmuebles | CRISOSA",
   "Facilities: 45,000 m² across 8 buildings | CRISOSA",
-  "Cerca de 45,000 m² en ocho inmuebles: Tijuana, Valle Redondo, Rosarito, Lerma y Piedras Negras.",
-  "About 45,000 m² across eight facilities: Tijuana, Valle Redondo, Rosarito, Lerma and Piedras Negras."),
+  "Cerca de 45,000 m² en ocho inmuebles: seis con operación IMMEX y dos dedicados a otras. Cinco en Tijuana (Ciudad Industrial y Valle Redondo); también Rosarito, Lerma y Piedras Negras.",
+  "About 45,000 m² across eight facilities: six running IMMEX operations and two dedicated to other operations. Five in Tijuana (Ciudad Industrial and Valle Redondo); also Rosarito, Lerma and Piedras Negras."),
  "nosotros": (
   "Nosotros: CRISOSA desde 1994 en Tijuana",
   "About CRISOSA, in Tijuana since 1994",
@@ -193,9 +194,10 @@ def quote_form(default):
             f'<option value="{val}"{sel} data-es="{html.escape(es)}" data-en="{html.escape(en)}">{html.escape(es)}</option>'
         )
     options = "\n            ".join(opts)
-    return f"""<form class="quote-form" id="cotizar" action="mailto:{EMAIL}" method="post" enctype="text/plain">
+    return f"""<form class="quote-form" id="cotizar" action="https://formsubmit.co/ajax/{EMAIL}" method="post">
         <h2 data-es="Solicitar cotización" data-en="Request a quote">Solicitar cotización</h2>
-        <p class="small" data-es="Empresa, contacto, servicio y una cifra. La propuesta sale de ahí." data-en="Company, contact, service and a number. The proposal starts there.">Empresa, contacto, servicio y una cifra. La propuesta sale de ahí.</p>
+        <p class="small" data-es="Empresa, contacto, servicio y una cifra. La propuesta sale de ahí. Los campos con * son obligatorios." data-en="Company, contact, service and a number. The proposal starts there. Fields marked * are required.">Empresa, contacto, servicio y una cifra. La propuesta sale de ahí. Los campos con * son obligatorios.</p>
+        <input class="form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
         <div class="form__row">
           <label for="f-company" data-es="Empresa" data-en="Company">Empresa</label>
           <input id="f-company" name="company" type="text" required autocomplete="organization" data-es-ph="Razón social" data-en-ph="Company name" placeholder="Razón social">
@@ -227,8 +229,9 @@ def quote_form(default):
           <textarea id="f-msg" name="message" required data-es-ph="Producto, origen, destino y qué necesitas resolver." data-en-ph="Product, origin, destination and what you need solved." placeholder="Producto, origen, destino y qué necesitas resolver."></textarea>
         </div>
         <button class="btn btn--primary" type="submit" data-es="Enviar solicitud" data-en="Send request">Enviar solicitud</button>
-        <p class="form__status" role="status" hidden data-es="Se abre tu correo para enviar la solicitud a {EMAIL}. Si no se abre, usa el teléfono o WhatsApp." data-en="Your email app opens to send the request to {EMAIL}. If it does not, use the phone or WhatsApp.">Se abre tu correo para enviar la solicitud a {EMAIL}. Si no se abre, usa el teléfono o WhatsApp.</p>
-        <p class="form__note" data-es="Este sitio no guarda el formulario. El mensaje lo envías tú, desde tu correo, a {EMAIL}." data-en="This site does not store the form. You send the message yourself, from your email, to {EMAIL}.">Este sitio no guarda el formulario. El mensaje lo envías tú, desde tu correo, a {EMAIL}.</p>
+        <p class="form__status form__status--ok" role="status" hidden data-es="Gracias, recibimos tu solicitud. Te contactaremos pronto." data-en="Thank you, we received your request. We will contact you soon.">Gracias, recibimos tu solicitud. Te contactaremos pronto.</p>
+        <p class="form__status form__status--err" role="alert" hidden data-es="No pudimos enviar la solicitud. Escríbenos a {EMAIL} o llama al {MX_HUMAN}." data-en="We could not send the request. Email {EMAIL} or call {MX_HUMAN}.">No pudimos enviar la solicitud. Escríbenos a {EMAIL} o llama al {MX_HUMAN}.</p>
+        <p class="form__note" data-es="La solicitud se envía a {EMAIL}. Este sitio no la guarda." data-en="The request is sent to {EMAIL}. This site does not store it.">La solicitud se envía a {EMAIL}. Este sitio no la guarda.</p>
         <div class="form__direct">
           <a href="tel:{MX_TEL}">{MX_HUMAN}</a>
           <a href="https://wa.me/{WA}" rel="noopener">WhatsApp {WA_HUMAN}</a>
@@ -337,8 +340,8 @@ def org_ld():
         "addressRegion": "Baja California",
         "addressCountry": "MX"
       },
-      "areaServed": ["Tijuana", "Valle Redondo", "Rosarito", "Lerma", "Piedras Negras"],
-      "knowsAbout": ["Almacenaje 3PL", "Recinto fiscalizado", "IMMEX", "C-TPAT", "Shelter", "Material de empaque"],
+      "areaServed": ["Tijuana", "Rosarito", "Lerma", "Piedras Negras"],
+      "knowsAbout": ["Almacenaje 3PL", "Importación temporal", "IMMEX", "C-TPAT", "Shelter", "Material de empaque"],
       "contactPoint": [
         {
           "@type": "ContactPoint",

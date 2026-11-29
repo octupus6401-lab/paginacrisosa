@@ -69,16 +69,47 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      var btn = $('button[type="submit"]', form);
+      var ok = $('.form__status--ok', form);
+      var err = $('.form__status--err', form);
+      if (ok) ok.hidden = true;
+      if (err) err.hidden = true;
       var fd = new FormData(form);
+      if (String(fd.get('_honey') || '').trim() !== '') {
+        if (ok) ok.hidden = false;
+        if (btn) btn.disabled = true;
+        return;
+      }
       var lang = document.documentElement.lang === 'en' ? 'en' : 'es';
       var label = sel && sel.selectedOptions.length ? sel.selectedOptions[0].textContent.trim() : (fd.get('service') || '');
-      var rows = lang === 'en'
-        ? ['Company: ' + (fd.get('company') || ''), 'Contact: ' + (fd.get('name') || ''), 'Email: ' + (fd.get('email') || ''), 'Phone: ' + (fd.get('phone') || ''), 'Service: ' + label, 'm² / pallets / volume: ' + (fd.get('volume') || ''), '', String(fd.get('message') || '')]
-        : ['Empresa: ' + (fd.get('company') || ''), 'Contacto: ' + (fd.get('name') || ''), 'Correo: ' + (fd.get('email') || ''), 'Teléfono: ' + (fd.get('phone') || ''), 'Servicio: ' + label, 'm² / tarimas / volumen: ' + (fd.get('volume') || ''), '', String(fd.get('message') || '')];
-      var subject = (lang === 'en' ? 'Quote request — ' : 'Solicitud de cotización — ') + label + ' — ' + (fd.get('company') || '');
-      var status = $('.form__status', form);
-      if (status) status.hidden = false;
-      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(rows.join('\n'));
+      var keys = lang === 'en'
+        ? ['Company', 'Contact', 'Email', 'Phone', 'Service', 'm², pallets or volume', 'Message']
+        : ['Empresa', 'Contacto', 'Correo', 'Teléfono', 'Servicio', 'm², tarimas o volumen', 'Mensaje'];
+      var values = [fd.get('company'), fd.get('name'), fd.get('email'), fd.get('phone'), label, fd.get('volume'), fd.get('message')];
+      var payload = {
+        _subject: lang === 'en' ? 'New quote request – crisosa.com' : 'Nueva solicitud de cotización – crisosa.com',
+        _template: 'table',
+        _captcha: 'false',
+        _honey: '',
+        _replyto: fd.get('email') || ''
+      };
+      keys.forEach(function (key, i) { payload[key] = values[i] == null ? '' : String(values[i]); });
+      if (btn) btn.disabled = true;
+      fetch('https://formsubmit.co/ajax/' + EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.text().then(function (text) {
+          var data = {};
+          try { data = JSON.parse(text); } catch (parseErr) { throw new Error('submit'); }
+          if (!res.ok || String(data.success) !== 'true') throw new Error('submit');
+          if (ok) ok.hidden = false;
+        });
+      }).catch(function () {
+        if (btn) btn.disabled = false;
+        if (err) err.hidden = false;
+      });
     });
   });
 
