@@ -259,6 +259,19 @@ body:has(.quote-form) .float { display: none; }
 
 .band-photo { margin: 0; border-radius: 14px; overflow: hidden; background: var(--bg-2); }
 .band-photo img { width: 100%; height: auto; max-height: 460px; object-fit: cover; }
+/* Fachada de la nave: la columna es 4:3. En una sola columna se queda cerca de 16:10.
+   El tope de 460px recortaría estas dos fotos otra vez en una franja. */
+.band-photo.band-photo--nave img {
+  max-height: none;
+  aspect-ratio: 16 / 10;
+  object-position: center 28%;
+}
+@media (min-width: 1081px) {
+  .band-photo.band-photo--nave img {
+    aspect-ratio: 4 / 3;
+    object-position: center center;
+  }
+}
 .band-photo figcaption { padding: .7rem .2rem 0; font-size: .85rem; color: var(--muted); }
 
 .split { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.4rem, 4vw, 3rem); align-items: start; }
