@@ -53,7 +53,7 @@ PAGES = [
     ("contacto",        "contacto",          "Contacto",          "Contact"),
 ]
 PRIMARY = ["almacenaje", "empaque", "shelter", "soluciones", "nosotros"]
-HAS_FORM = {"home", "almacenaje", "empaque", "shelter", "comercio", "contacto", "caso-acero", "caso-medico"}
+HAS_FORM = {"home", "almacenaje", "empaque", "shelter", "comercio", "contacto", "caso-acero", "caso-medico", "caso-ecommerce"}
 
 # Built and listed in the sitemap, but not in the nav. Each case is a page
 # under /soluciones/<slug>/. The index card lives in tools/parts/soluciones.html.
@@ -61,6 +61,7 @@ HAS_FORM = {"home", "almacenaje", "empaque", "shelter", "comercio", "contacto", 
 EXTRAS = [
     ("caso-acero", "soluciones/acero-anexo-2", "soluciones"),
     ("caso-medico", "soluciones/dispositivos-medicos", "soluciones"),
+    ("caso-ecommerce", "soluciones/comercio-electronico", "soluciones"),
 ]
 
 # Default service pre-selected on the quote form and the header CTA.
@@ -75,6 +76,7 @@ SERVICE_FOR = {
     "soluciones": "almacenaje",
     "caso-acero": "comercio",
     "caso-medico": "shelter",
+    "caso-ecommerce": "comercio",
     "certificaciones": "almacenaje",
     "clientes": "almacenaje",
     "instalaciones": "almacenaje",
@@ -106,8 +108,8 @@ META = {
  "soluciones": (
   "Casos prácticos y soluciones | CRISOSA Logistic Solutions",
   "Practical cases and solutions | CRISOSA Logistic Solutions",
-  "Casos de operación real: acero y Anexo 2 en el IMMEX de CRISOSA, y dispositivos médicos con permisos de COFEPRIS y de la FDA.",
-  "Real operations: steel and Annex 2 on CRISOSA's IMMEX program, and medical devices with COFEPRIS and FDA permits."),
+  "Casos de operación real: acero y Anexo 2, dispositivos médicos, y exportación de temporada para comercio electrónico de canastas y regalos.",
+  "Real operations: steel and Annex 2, medical devices, and peak-season export for an e-commerce gift company."),
  "caso-acero": (
   "Caso Anexo 2: importar y transformar acero | CRISOSA",
   "Annex 2 case: import and transform steel | CRISOSA",
@@ -118,6 +120,11 @@ META = {
   "COFEPRIS and FDA case: medical devices | CRISOSA",
   "Permisos de COFEPRIS y de la FDA validados antes de mover dispositivos médicos. Shelter, almacén con trazabilidad y cerca de 2,500 m² en planeación.",
   "COFEPRIS and FDA permits validated before medical devices moved. Shelter, traced warehousing and about 2,500 m² in planning."),
+ "caso-ecommerce": (
+  "Caso: exportación de temporada para comercio electrónico | CRISOSA",
+  "Case: peak-season export for e-commerce gifts | CRISOSA",
+  "En el verano de 2026, CRISOSA presentó la ampliación IMMEX e IVA-IEPS, incorporó 39 fracciones arancelarias y sostuvo la exportación a Estados Unidos en la temporada navideña.",
+  "In the summer of 2026, CRISOSA filed the IMMEX and IVA-IEPS extension, added 39 tariff lines and kept exports moving to the United States through the holiday season."),
  "servicios": (
   "Servicios de logística en Tijuana | CRISOSA",
   "Logistics services in Tijuana | CRISOSA",
@@ -196,7 +203,7 @@ def quote_form(default):
     options = "\n            ".join(opts)
     return f"""<form class="quote-form" id="cotizar" action="https://formsubmit.co/ajax/{EMAIL}" method="post">
         <h2 data-es="Solicitar cotización" data-en="Request a quote">Solicitar cotización</h2>
-        <p class="small" data-es="Empresa, contacto, servicio y una cifra. La propuesta sale de ahí. Los campos con * son obligatorios." data-en="Company, contact, service and a number. The proposal starts there. Fields marked * are required.">Empresa, contacto, servicio y una cifra. La propuesta sale de ahí. Los campos con * son obligatorios.</p>
+        <p class="small" data-es="Empresa, contacto, servicio y una cifra. La propuesta sale de ahí. Los campos con * son obligatorios." data-en="Company, contact, service and a number. The proposal starts there. Items marked * are required.">Empresa, contacto, servicio y una cifra. La propuesta sale de ahí. Los campos con * son obligatorios.</p>
         <input class="form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
         <div class="form__row">
           <label for="f-company" data-es="Empresa" data-en="Company">Empresa</label>
@@ -477,6 +484,8 @@ def og_for(slug):
         return "article", f"{SITE}/assets/img/casos/acero/og.jpg"
     if slug == "caso-medico":
         return "article", f"{SITE}/assets/img/casos/medico/og.jpg"
+    if slug == "caso-ecommerce":
+        return "article", f"{SITE}/assets/img/opt/og.jpg"
     return "website", f"{SITE}/assets/img/opt/og.jpg"
 
 
@@ -542,9 +551,12 @@ def write_sitemap():
         "contacto": "0.8", "servicios": "0.7", "comercio": "0.6",
         "instalaciones": "0.7", "certificaciones": "0.6", "nosotros": "0.6",
         "clientes": "0.5", "soluciones": "0.7", "caso-acero": "0.6",
-        "caso-medico": "0.6",
+        "caso-medico": "0.6", "caso-ecommerce": "0.6",
     }
-    dated = {"soluciones": "2026-11-26", "caso-acero": "2026-11-26", "caso-medico": "2026-11-26"}
+    dated = {
+        "soluciones": "2026-12-04", "caso-acero": "2026-11-26",
+        "caso-medico": "2026-11-26", "caso-ecommerce": "2026-12-04",
+    }
     entries = [(p[0], p[1]) for p in PAGES] + [(s, d) for s, d, _n in EXTRAS]
     urls = []
     for slug, directory in entries:

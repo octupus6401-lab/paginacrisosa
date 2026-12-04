@@ -44,12 +44,16 @@ Teléfono, WhatsApp y correo quedan al lado.
 (no entra al menú: se enlaza desde la tarjeta del índice).
 
 Los casos publicados, sin nombre de cliente, son acero para manufactura
-(`/soluciones/acero-anexo-2/`, alta en el programa IMMEX de CRISOSA) y
+(`/soluciones/acero-anexo-2/`, alta en el programa IMMEX de CRISOSA),
 dispositivos médicos (`/soluciones/dispositivos-medicos/`, permisos de
-COFEPRIS y de la FDA validados antes de mover mercancía). Las fotos están
-en `assets/img/casos/acero/` y `assets/img/casos/medico/` (WebP). Otro caso
-puede sumarse o quitarse sin tocar estas páginas: basta su carpeta, su
-entrada en `EXTRAS` y su tarjeta.
+COFEPRIS y de la FDA validados antes de mover mercancía) y comercio
+electrónico de canastas y regalos (`/soluciones/comercio-electronico/`,
+ampliación IMMEX e IVA-IEPS y exportación de temporada). Ese tercer caso
+no nombra a la empresa ni usa fotos de su producto: las imágenes son las
+naves que ya están en `assets/img/opt/`. Las fotos de los otros dos casos
+están en `assets/img/casos/acero/` y `assets/img/casos/medico/` (WebP).
+Otro caso puede sumarse o quitarse sin tocar estas páginas: basta su
+carpeta, su entrada en `EXTRAS` y su tarjeta.
 
 `tools/parts/caso.ejemplo.html` sigue siendo una plantilla vacía. No se
 publica. Para un caso nuevo: crea `tools/parts/caso-<slug>.html`, añade la
