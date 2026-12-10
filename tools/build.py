@@ -7,12 +7,16 @@ live in tools/parts/<slug>.html.
 
     python3 tools/build.py
 
-The quote form posts with fetch to FormSubmit
-(https://formsubmit.co/ajax/ventas@crisosa.com). There is no form backend
-and no API key in this repo. The first submission makes FormSubmit email
-ventas@crisosa.com an activation link; messages are delivered only after
-that link is opened. Field names stay company, name, email, phone,
-service, volume and message.
+The quote form is a normal HTML POST to FormSubmit
+(https://formsubmit.co/ventas@crisosa.com). FormSubmit's reCAPTCHA does
+not run on the AJAX endpoint, so the form does not use /ajax/ and does
+not send _captcha=false. A _honey field is FormSubmit's honeypot. After
+the captcha, FormSubmit redirects to https://www.crisosa.com/gracias/.
+There is no form backend and no API key in this repo. The first
+submission makes FormSubmit email ventas@crisosa.com an activation link;
+messages are delivered only after that link is opened. Field names stay
+company, name, email, phone, service, volume and message, plus _subject,
+_template, _replyto, _honey and _next.
 
 WhatsApp is a separate mobile line from the company phone. Change WA below
 if that handset changes.
@@ -160,6 +164,11 @@ META = {
   "Quote warehousing or shelter | Contact CRISOSA",
   "Solicita espacio o una cotización. Emilio Vives, ventas@crisosa.com, +52 (664) 607-2000 y US +1 (619) 710-7190.",
   "Request space or a quote. Emilio Vives, ventas@crisosa.com, +52 (664) 607-2000 and US +1 (619) 710-7190."),
+ "gracias": (
+  "Solicitud recibida | CRISOSA Logistic Solutions",
+  "Request received | CRISOSA Logistic Solutions",
+  "Recibimos tu solicitud de cotización. Te contactaremos pronto.",
+  "We received your quote request. We will contact you soon."),
 }
 
 SERVICES = [
@@ -201,10 +210,14 @@ def quote_form(default):
             f'<option value="{val}"{sel} data-es="{html.escape(es)}" data-en="{html.escape(en)}">{html.escape(es)}</option>'
         )
     options = "\n            ".join(opts)
-    return f"""<form class="quote-form" id="cotizar" action="https://formsubmit.co/ajax/{EMAIL}" method="post">
+    return f"""<form class="quote-form" id="cotizar" action="https://formsubmit.co/{EMAIL}" method="post">
         <h2 data-es="Solicitar cotización" data-en="Request a quote">Solicitar cotización</h2>
         <p class="small" data-es="Empresa, contacto, servicio y una cifra. La propuesta sale de ahí. Los campos con * son obligatorios." data-en="Company, contact, service and a number. The proposal starts there. Items marked * are required.">Empresa, contacto, servicio y una cifra. La propuesta sale de ahí. Los campos con * son obligatorios.</p>
-        <input class="form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="Nueva solicitud de cotización – crisosa.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_replyto" value="">
+        <input type="hidden" name="_next" value="{SITE}/gracias/">
         <div class="form__row">
           <label for="f-company" data-es="Empresa" data-en="Company">Empresa</label>
           <input id="f-company" name="company" type="text" required autocomplete="organization" data-es-ph="Razón social" data-en-ph="Company name" placeholder="Razón social">
@@ -236,9 +249,7 @@ def quote_form(default):
           <textarea id="f-msg" name="message" required data-es-ph="Producto, origen, destino y qué necesitas resolver." data-en-ph="Product, origin, destination and what you need solved." placeholder="Producto, origen, destino y qué necesitas resolver."></textarea>
         </div>
         <button class="btn btn--primary" type="submit" data-es="Enviar solicitud" data-en="Send request">Enviar solicitud</button>
-        <p class="form__status form__status--ok" role="status" hidden data-es="Gracias, recibimos tu solicitud. Te contactaremos pronto." data-en="Thank you, we received your request. We will contact you soon.">Gracias, recibimos tu solicitud. Te contactaremos pronto.</p>
-        <p class="form__status form__status--err" role="alert" hidden data-es="No pudimos enviar la solicitud. Escríbenos a {EMAIL} o llama al {MX_HUMAN}." data-en="We could not send the request. Email {EMAIL} or call {MX_HUMAN}.">No pudimos enviar la solicitud. Escríbenos a {EMAIL} o llama al {MX_HUMAN}.</p>
-        <p class="form__note" data-es="La solicitud se envía a {EMAIL}. Este sitio no la guarda." data-en="The request is sent to {EMAIL}. This site does not store it.">La solicitud se envía a {EMAIL}. Este sitio no la guarda.</p>
+        <p class="form__note" data-es="La solicitud se envía a {EMAIL}. FormSubmit muestra una verificación y luego abre la página de gracias. Este sitio no la guarda." data-en="The request is sent to {EMAIL}. FormSubmit shows a check and then opens the thank-you page. This site does not store it.">La solicitud se envía a {EMAIL}. FormSubmit muestra una verificación y luego abre la página de gracias. Este sitio no la guarda.</p>
         <div class="form__direct">
           <a href="tel:{MX_TEL}">{MX_HUMAN}</a>
           <a href="https://wa.me/{WA}" rel="noopener">WhatsApp {WA_HUMAN}</a>
@@ -286,7 +297,7 @@ SHELL = """<!DOCTYPE html>
 <title>{title_es}</title>
 <meta name="description" content="{desc_es}">
 <meta name="theme-color" content="#F7FBFC">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="{robots}">
 <link rel="icon" href="{b}assets/logos/crisosa.png">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="es" href="{canonical}">
@@ -489,7 +500,7 @@ def og_for(slug):
     return "website", f"{SITE}/assets/img/opt/og.jpg"
 
 
-def emit_page(slug, directory, label):
+def emit_page(slug, directory, label, robots="index,follow"):
     b, home = rel_prefix(directory)
     canonical = f"{SITE}/" + (f"{directory}/" if directory else "")
     raw = (PARTS / f"{slug}.html").read_text(encoding="utf-8")
@@ -503,7 +514,7 @@ def emit_page(slug, directory, label):
     page = SHELL.format(
         b=b, site=SITE, canonical=canonical, wa=WA,
         ld=org_ld() if slug == "home" else "",
-        preload=preload,
+        preload=preload, robots=robots,
         og_type=og_type, og_image=og_image,
         title_es=html.escape(t_es, quote=True), title_en=html.escape(t_en, quote=True),
         desc_es=html.escape(d_es, quote=True), desc_en=html.escape(d_en, quote=True),
@@ -526,6 +537,7 @@ def build():
         body = expand(nf.read_text(encoding="utf-8"), "/", "404").replace("{b}", "/").replace("{home}", "/")
         page = SHELL.format(
             b="/", site=SITE, canonical=f"{SITE}/404.html", wa=WA, ld="", preload="",
+            robots="index,follow",
             og_type="website", og_image=f"{SITE}/assets/img/opt/og.jpg",
             title_es="Página no encontrada — CRISOSA", title_en="Page not found — CRISOSA",
             desc_es="La página que buscas no existe. Vuelve al almacenaje o al contacto.",
@@ -537,6 +549,9 @@ def build():
 
     for slug, directory, _nav in EXTRAS:
         written.append(emit_page(slug, directory, slug))
+
+    # Confirmation page for FormSubmit's _next. Not in the nav or the sitemap.
+    written.append(emit_page("gracias", "gracias", "Gracias", robots="noindex,follow"))
 
     write_sitemap()
     written += ["sitemap.xml", "robots.txt"]
