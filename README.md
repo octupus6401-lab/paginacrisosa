@@ -29,13 +29,18 @@ US +1 (619) 710-7190. WhatsApp es otra línea: +52 664 693 3534
 
 ## Formulario
 
-No hay backend ni credenciales en el repositorio. El formulario envía la
-solicitud a ventas@crisosa.com con FormSubmit (`POST` a
-`https://formsubmit.co/ajax/ventas@crisosa.com`). Los campos siguen siendo
-`company`, `name`, `email`, `phone`, `service`, `volume` y `message`.
-La primera vez, FormSubmit manda un correo de activación a
-ventas@crisosa.com; hay que abrirlo antes de que lleguen las solicitudes.
-Teléfono, WhatsApp y correo quedan al lado.
+No hay backend ni credenciales en el repositorio. El formulario hace un
+`POST` tradicional a FormSubmit (`https://formsubmit.co/ventas@crisosa.com`),
+sin el endpoint `/ajax/` y sin `_captcha=false`, para que FormSubmit muestre
+su reCAPTCHA. El honeypot es el campo nativo `_honey`. Tras la verificación,
+FormSubmit redirige a `https://www.crisosa.com/gracias/`. Los campos siguen
+siendo `company`, `name`, `email`, `phone`, `service`, `volume` y `message`,
+más `_subject`, `_template`, `_replyto` y `_next`. La primera vez, FormSubmit
+manda un correo de activación a ventas@crisosa.com; hay que abrirlo antes de
+que lleguen las solicitudes. Teléfono, WhatsApp y correo quedan al lado.
+
+El mismo formulario está en inicio, contacto, almacenaje, empaque, shelter,
+comercio exterior y los tres casos de soluciones.
 
 ## Casos prácticos
 

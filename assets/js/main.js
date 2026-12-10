@@ -3,7 +3,6 @@
 (function () {
   'use strict';
 
-  var EMAIL = 'ventas@crisosa.com';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
@@ -11,7 +10,8 @@
   var ATTRS = { ph: 'placeholder', alt: 'alt', label: 'aria-label' };
 
   function setLang(lang) {
-    document.documentElement.lang = lang === 'en' ? 'en' : 'es';
+    lang = lang === 'en' ? 'en' : 'es';
+    document.documentElement.lang = lang;
     $$('[data-' + lang + ']').forEach(function (el) {
       el.textContent = el.getAttribute('data-' + lang);
     });
@@ -29,6 +29,11 @@
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
+    });
+    $$('form.quote-form input[name="_subject"]').forEach(function (input) {
+      input.value = lang === 'en'
+        ? 'New quote request – crisosa.com'
+        : 'Nueva solicitud de cotización – crisosa.com';
     });
     try { localStorage.setItem(STORE, lang); } catch (e) {}
   }
@@ -66,51 +71,14 @@
   $$('form.quote-form').forEach(function (form) {
     var sel = $('select[name="service"]', form);
     if (servicio && sel && sel.querySelector('option[value="' + servicio + '"]')) sel.value = servicio;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      var btn = $('button[type="submit"]', form);
-      var ok = $('.form__status--ok', form);
-      var err = $('.form__status--err', form);
-      if (ok) ok.hidden = true;
-      if (err) err.hidden = true;
-      var fd = new FormData(form);
-      if (String(fd.get('_honey') || '').trim() !== '') {
-        if (ok) ok.hidden = false;
-        if (btn) btn.disabled = true;
-        return;
-      }
-      var lang = document.documentElement.lang === 'en' ? 'en' : 'es';
-      var label = sel && sel.selectedOptions.length ? sel.selectedOptions[0].textContent.trim() : (fd.get('service') || '');
-      var keys = lang === 'en'
-        ? ['Company', 'Contact', 'Email', 'Phone', 'Service', 'm², pallets or volume', 'Message']
-        : ['Empresa', 'Contacto', 'Correo', 'Teléfono', 'Servicio', 'm², tarimas o volumen', 'Mensaje'];
-      var values = [fd.get('company'), fd.get('name'), fd.get('email'), fd.get('phone'), label, fd.get('volume'), fd.get('message')];
-      var payload = {
-        _subject: lang === 'en' ? 'New quote request – crisosa.com' : 'Nueva solicitud de cotización – crisosa.com',
-        _template: 'table',
-        _captcha: 'false',
-        _honey: '',
-        _replyto: fd.get('email') || ''
-      };
-      keys.forEach(function (key, i) { payload[key] = values[i] == null ? '' : String(values[i]); });
-      if (btn) btn.disabled = true;
-      fetch('https://formsubmit.co/ajax/' + EMAIL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function (res) {
-        return res.text().then(function (text) {
-          var data = {};
-          try { data = JSON.parse(text); } catch (parseErr) { throw new Error('submit'); }
-          if (!res.ok || String(data.success) !== 'true') throw new Error('submit');
-          if (ok) ok.hidden = false;
-        });
-      }).catch(function () {
-        if (btn) btn.disabled = false;
-        if (err) err.hidden = false;
-      });
-    });
+    var email = $('input[name="email"]', form);
+    var reply = $('input[name="_replyto"]', form);
+    function syncReply() {
+      if (reply && email) reply.value = email.value;
+    }
+    if (email) email.addEventListener('input', syncReply);
+    // Do not call preventDefault. FormSubmit's captcha only runs on a real POST.
+    form.addEventListener('submit', syncReply);
   });
 
   var yr = $('#yr');
